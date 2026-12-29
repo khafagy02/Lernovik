@@ -1,0 +1,13 @@
+dist/
+__pycache__/
+*.pyc
+.wrangler/
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.zip
