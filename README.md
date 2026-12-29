@@ -1,6 +1,10 @@
-# Lernovik | ليرنوفيك
+# Lernovik 2.0 | ليرنوفيك
 
 Vocabulary-only Netzwerk learning app. Arabic RTL default, English/German language switching, light/dark modes and responsive learning sessions.
+
+## Get the full source
+
+Download `Lernovik-public-source.zip` and extract it into a folder before using the commands below. The archive contains the complete source tree (including web, worker, content, and scripts), not just the root files shown here.
 
 ## Run and validate
 
@@ -33,3 +37,16 @@ The repository contains the application source, illustrations, vocabulary, and D
 ## Public source snapshot
 
 This snapshot includes the current complete A1/A2/B1 cartoon artwork, vocabulary database, editing scripts, tests and initial D1 schema. Superseded, unreferenced photographic atlases are retained only in the owner's full backup, not the public mirror. The original hosting project identifier was replaced with `YOUR_SITES_PROJECT_ID`. Use your own supported hosting/auth setup; the repository does not include credentials, original PDF files, user-generated progress, or a live Google OAuth configuration. Install Node.js 22+ and ImageMagick for the production build, then run `npm run build` and `npm test` (plus `node scripts/test-sw.mjs`). The `npm run dev` command starts the local guest-mode preview.
+
+## Lernovik 2.0 learning update
+
+- Smart session queue weights due dates, unresolved mistakes, repeated performance and review intervals; fills missing review/new quotas from available selected vocabulary.
+- Guided four-stage chapter journey uses the existing chapter-scoped quiz engine and stores actual completed-stage results locally. Passing the final check requires at least 80% on the answered full session; journey completion does not certify chapter mastery.
+- 36 original bilingual mini-stories (one for every A1/A2/B1 chapter) reference only existing target entries in their own chapter; word links, optional Arabic translation, playback and story quiz.
+- Speaking challenge compares German speech-recognition transcripts with accepted headword variants. Requires browser support, explicit consent, permission and connectivity; browser/provider may process the audio. No recording or transcript is saved by Lernovik, no phonetic score is claimed. Manual recording/playback remains available.
+- Audio study optionally plays German words, meanings, example sentences, and Arabic translations, with repetitions, rate, pauses and local-voice selection. Screen-lock/background playback depends on platform.
+- Curated lexical relation lists, illustrated print/PDF via browser print dialog, correction notes and searchable quality flags. 13 clearly identified A1 OCR/meaning fixes preserve original source text, IDs, art paths and verification flags. All 5,467 records remain; 4,749 still carry source-verification flags. Structural coverage is not a word-by-word human accuracy certification.
+- Offline v20 caches core first, migrates cached atlas images from older versions, downloads selected picture packs on demand, and verifies actual cache presence before reporting readiness. Shared atlas files are reused; removing a chapter from the list does not delete shared cache. Offline speech requires installed voices.
+- Optional local timed reminders work while the app is open and on reopening after the chosen time. Closed-app push is not implemented. Browser notification permission is opt-in.
+- Existing account authentication, cloud sync contract, database schema and hosting audience are unchanged; new journey/reminder/correction preferences are device-local. B2 is not added.
+- QA: `npm run build && npm test && node scripts/test-v2.mjs && node scripts/test-sw.mjs && node scripts/validate-artifact.mjs`. Android-specific checks still require a physical device/emulator (installation, offline cold start, microphone/TTS, PDF save, notification permission, resume and WebView login). No APK is built here.
