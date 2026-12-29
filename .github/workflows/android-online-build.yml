@@ -1,0 +1,33 @@
+name: Build Lernovik Online Android APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - Lernovik-online-android-source.zip
+      - .github/workflows/android-online-build.yml
+permissions:
+  contents: read
+jobs:
+  build-online:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure Android SDK
+        run: |
+          if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ] || [ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]; then
+            sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Compile Online APK
+        run: |
+          mkdir android-online
+          unzip -q Lernovik-online-android-source.zip -d android-online
+          cd android-online
+          bash build.sh
+      - name: Upload verified APK for signing
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lernovik-Online-Android-build
+          path: android-online/output/
+          if-no-files-found: error
+          retention-days: 7
